@@ -469,7 +469,10 @@ dashboards:
                 "thresholds": {
                   "mode": "absolute",
                   "steps": [
-                    "green"
+                    {
+                      "color": "green",
+                      "value": null
+                    }
                   ]
                 }
               },
@@ -822,7 +825,10 @@ dashboards:
                 "thresholds": {
                   "mode": "absolute",
                   "steps": [
-                    "green"
+                    {
+                      "color": "green",
+                      "value": null
+                    }
                   ]
                 }
               },
