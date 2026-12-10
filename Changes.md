@@ -1,5 +1,27 @@
 # Change history for significant pattern releases
 
+v1.3 - December 2026
+
+* Add per-DRPC RPO-compliance monitoring for the `odf` variant: a custom ACM
+  Grafana dashboard ("Regional DR - RPO Compliance (per DRPC)", ACM Observe ->
+  Dashboards -> General) fed by ramen hub-operator metrics.
+  * The odr-hub-operator runs in `openshift-operators`, where the observability
+    chart's existing clusterMonitoringLabel already sets
+    `openshift.io/cluster-monitoring=true`; hub platform Prometheus therefore
+    scrapes the operator-bundle ServiceMonitor and adopts the operator-bundle
+    PrometheusRule (`ramen_sync_duration_seconds`, `ramen_rpo_difference`,
+    `VolumeSynchronizationDelay`, `WorkloadUnprotected`). No new hub objects
+    are needed for scraping.
+  * `variants/odf/values-rdr-o11y.yaml` collects the raw `ramen_*` DRPC gauges
+    into ACM Observability and records `ramen_sync_duration_seconds`,
+    `ramen_rpo_difference`, and the new `ramen_rpo_compliant` (1 = last group
+    sync within the DRPolicy scheduling interval, 0 = breach). Recording-rule
+    label matchers must be single-quoted: the endpoint metrics-collector feeds
+    the exprs through a JSON rules file and double quotes break its parser.
+  * `tests/ci/test_odf.py` asserts the scrape path (labeled namespace plus
+    bundle ServiceMonitor), allowlist content, and dashboard ConfigMap wiring
+    on the hub.
+
 v1.3 - October 2026
 
 * Add `openshift-observability` application to hub to enable built-in metrics reporting for the ODF variant.
