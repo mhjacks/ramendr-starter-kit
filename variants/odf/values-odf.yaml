@@ -21,7 +21,10 @@ clusterGroup:
     acm:
       name: advanced-cluster-management
       namespace: open-cluster-management
-      channel: release-2.17
+      # release-5.0: validating RHACM 5.0 (GA Perses multicluster dashboards,
+      # MCOA) on an OCP 4.22 hub with ODF 4.22 Regional-DR. Other variants
+      # stay on release-2.17 until they are revalidated.
+      channel: release-5.0
 
     eso:
       name: openshift-external-secrets-operator
@@ -94,10 +97,16 @@ clusterGroup:
     observability:
       name: observability
       namespace: open-cluster-management-observability
-      chart: openshift-observability
-      chartVersion: 0.1.*
+      # Build the chart from the console-links branch of the chart fork until
+      # chart 0.2.0 is published to the validated patterns index
+      # (validatedpatterns/openshift-observability-chart#7). Revert to
+      # chart: openshift-observability / chartVersion: 0.2.* afterwards.
+      repoURL: https://github.com/mhjacks/openshift-observability-chart
+      path: .
+      chartVersion: console-links
       extraValueFiles:
         - '$patternref/variants/odf/values-rdr-o11y.yaml'
+        - '$patternref/overrides/values-rdr-rpo.yaml'
 
     opp-policy:
       name: opp-policy

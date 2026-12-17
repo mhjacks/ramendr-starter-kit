@@ -1,5 +1,40 @@
 # Change history for significant pattern releases
 
+v1.3 - December 2026
+
+* Add per-DRPC RPO-compliance monitoring as a reusable bundle any variant can
+  include, `overrides/values-rdr-rpo.yaml` (wired into the `odf` variant).
+  * A custom ACM Grafana dashboard, "Regional DR - RPO Compliance (per DRPC)"
+    (ACM Observe -> Dashboards -> General), fed by ramen hub-operator metrics,
+    plus recording rules for `ramen_sync_duration_seconds`,
+    `ramen_rpo_difference`, and the new `ramen_rpo_compliant` (1 = last group
+    sync within the DRPolicy scheduling interval, 0 = breach).
+  * A console application launcher link (ConsoleLink `rdr-rpo-compliance`,
+    Disaster Recovery section) opens the dashboard directly from the 3x3 grid
+    in the console header. Needs `openshift-observability` chart 0.2.0+; the
+    bundle's `consoleLinks` key is ignored by older charts.
+  * The odr-hub-operator runs in `openshift-operators`, where the observability
+    chart's existing clusterMonitoringLabel already sets
+    `openshift.io/cluster-monitoring=true`; hub platform Prometheus therefore
+    scrapes the operator-bundle ServiceMonitor and adopts the operator-bundle
+    PrometheusRule (`ramen_sync_duration_seconds`, `ramen_rpo_difference`,
+    `VolumeSynchronizationDelay`, `WorkloadUnprotected`). No new hub objects
+    are needed for scraping.
+  * Recording-rule label matchers must be single-quoted: the endpoint
+    metrics-collector feeds the exprs through a JSON rules file and double
+    quotes break its parser.
+  * `tests/ci/test_odf.py` asserts the scrape path (labeled namespace plus
+    bundle ServiceMonitor), allowlist content, dashboard ConfigMap wiring,
+    and the launcher ConsoleLink on the hub.
+  * To include the bundle in another variant, add the two extraValueFiles
+    entries shown in the bundle header to that variant's observability
+    application.
+* Move the `odf` variant to the `release-5.0` ACM channel: RHACM 5.0
+  (GA Perses multicluster dashboards, MCOA) is supported on an OCP 4.22 hub,
+  and this validates ODF 4.22 Regional-DR on it. Grafana custom dashboards
+  and the allowlist pipeline stay supported; other variants remain on
+  `release-2.17` until revalidated.
+
 v1.3 - October 2026
 
 * Add `openshift-observability` application to hub to enable built-in metrics reporting for the ODF variant.

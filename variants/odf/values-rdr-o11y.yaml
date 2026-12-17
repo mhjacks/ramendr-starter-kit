@@ -43,3 +43,12 @@ acmObservability:
   matches:
     - '__name__="csv_succeeded",exported_namespace="openshift-dr-system",name=~"odr-cluster-operator.*"'
     - '__name__="kube_running_pod_ready",namespace=~"volsync-system|openshift-operators",pod=~"volsync.*"'
+
+# Regional-DR RPO-compliance monitoring (ramen DRPC gauges, recording rules,
+# the "Regional DR - RPO Compliance (per DRPC)" Grafana dashboard, and its
+# console application launcher link) is an add-on bundle in
+# overrides/values-rdr-rpo.yaml. Include it in the observability
+# application's extraValueFiles AFTER this file: it redefines
+# acmObservability.names with the full Regional-DR metric set, because helm
+# replaces lists and the later file wins. variants/odf/values-odf.yaml wires
+# it up for the odf variant; any other variant can do the same.
