@@ -21,10 +21,12 @@ clusterGroup:
     acm:
       name: advanced-cluster-management
       namespace: open-cluster-management
-      # release-5.0: validating RHACM 5.0 (GA Perses multicluster dashboards,
-      # MCOA) on an OCP 4.22 hub with ODF 4.22 Regional-DR. Other variants
-      # stay on release-2.17 until they are revalidated.
-      channel: release-5.0
+      # RHACM 2.17. Validation against 5.0.1 on an OCP 4.22 hub: observability
+      # is green (including the Perses GA stack), but Regional-DR is blocked —
+      # ODF-MCO 4.22.12's tokenexchange addon never deploys on ACM 5, so the
+      # MirrorPeer never reaches Configured and no DRClusters appear. Stay on
+      # 2.17 for RDR until ODF-MCO ships an ACM 5-compatible addon flow.
+      channel: release-2.17
 
     eso:
       name: openshift-external-secrets-operator

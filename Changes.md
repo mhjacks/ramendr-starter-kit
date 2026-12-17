@@ -29,11 +29,14 @@ v1.3 - December 2026
   * To include the bundle in another variant, add the two extraValueFiles
     entries shown in the bundle header to that variant's observability
     application.
-* Move the `odf` variant to the `release-5.0` ACM channel: RHACM 5.0
-  (GA Perses multicluster dashboards, MCOA) is supported on an OCP 4.22 hub,
-  and this validates ODF 4.22 Regional-DR on it. Grafana custom dashboards
-  and the allowlist pipeline stay supported; other variants remain on
-  `release-2.17` until revalidated.
+* Validated the observability changes against RHACM 5.0.1 on an OCP 4.22
+  hub. The `MultiClusterObservability` validating webhook on 5.0 requires
+  the object-storage Secret to exist at create time, so the
+  openshift-observability chart now creates the object after the NooBaa
+  bucket Job (chart 0.2.0+). Observability is green on 5.0, but Regional-DR
+  is not yet viable there: ODF-MCO 4.22.12's tokenexchange addon never
+  deploys on ACM 5 (MirrorPeer stuck in Configuring, no DRClusters, DRPolicy
+  unvalidated), so the `odf` variant stays on the `release-2.17` ACM channel.
 
 v1.3 - October 2026
 
