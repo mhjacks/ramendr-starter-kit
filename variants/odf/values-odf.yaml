@@ -26,7 +26,7 @@ clusterGroup:
       # ODF-MCO 4.22.12's tokenexchange addon never deploys on ACM 5, so the
       # MirrorPeer never reaches Configured and no DRClusters appear. Stay on
       # 2.17 for RDR until ODF-MCO ships an ACM 5-compatible addon flow.
-      channel: release-2.17
+      channel: release-5.0
 
     eso:
       name: openshift-external-secrets-operator
