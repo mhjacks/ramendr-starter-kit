@@ -26,7 +26,7 @@ main:
   #   ramen Recipe that restores and health-checks the SQL VM before the app VMs,
   #   plus ACM Observability with the per-DRPC RPO-compliance metrics bundle.
   #   odf remains the documented default in pattern-metadata.yaml.
-  variant: odf
+  variant: parasol
   multiSourceConfig:
     enabled: true
     # Need >= 0.9.57 for variants/ folder path helpers (vpNewFolderDir).
