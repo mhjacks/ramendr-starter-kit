@@ -1,9 +1,9 @@
 ---
 # Parasol DR protection: ordered VM recovery via a ramen Recipe.
 #
-# The regionaldr-with-virt chart (feat/drpc-recipe-support fork) renders the
-# Recipe CRs in drpc.recipes at sync-wave 9 (before the DRPC at wave 10) and
-# wires drpc.kubeObjectProtection.recipeRef into the DRPC it creates
+# The regionaldr-with-virt chart (0.1.6+) renders the Recipe CRs in
+# drpc.recipes at sync-wave 9 (before the DRPC at wave 10) and wires
+# drpc.kubeObjectProtection.recipeRef into the DRPC it creates
 # (gitops-vm-protection in openshift-dr-ops).
 #
 # Recipe semantics (https://ramendr.github.io/ramen/docs/recipe/):

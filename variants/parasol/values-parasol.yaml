@@ -235,13 +235,11 @@ clusterGroup:
       name: regional-dr
       namespace: regional-dr
       argoProject: opp
-      # Build the chart from the feat/drpc-recipe-support branch of the chart
-      # fork until recipeRef/recipeParameters + values-passed Recipe CRs are
-      # published to the validated patterns index. Revert to
-      # chart: regionaldr-with-virt / chartVersion: 0.2.* afterwards.
-      repoURL: https://github.com/mhjacks/regionaldr-with-virt-chart
-      path: .
-      chartVersion: feat/drpc-recipe-support
+      # regionaldr-with-virt 0.1.6+ renders drpc.recipes entries as Recipe
+      # CRs (sync-wave 9) and wires kubeObjectProtection.recipeRef /
+      # recipeParameters into the DRPC; 0.1.5 and older silently drop them.
+      chart: regionaldr-with-virt
+      chartVersion: 0.1.*
       annotations:
         argocd.argoproj.io/sync-wave: "10"
       # automated starts on so install can settle; PostSync argocd-sync-disable

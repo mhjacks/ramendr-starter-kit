@@ -12,10 +12,8 @@ v1.3 - December 2026
     come up after the SQL Server VirtualMachineInstance reports
     `status.phase=Running`.
   * The Recipe and the DRPC `kubeObjectProtection.recipeRef` are rendered by
-    the `feat/drpc-recipe-support` branch of the
-    `mhjacks/regionaldr-with-virt-chart` fork (referenced via `repoURL`)
-    until recipe support is published upstream; the variant then reverts to
-    `chart: regionaldr-with-virt` / `chartVersion: 0.2.*`.
+    `regionaldr-with-virt` 0.1.6+ (recipe support released upstream as
+    validatedpatterns/regionaldr-with-virt-chart#26).
   * AAP is driven by the new
     `validatedpatterns-demos/ramendr-parasol-config-as-code` repository
     (project, WinRM/SSH/kubeconfig credentials from Vault, job templates
